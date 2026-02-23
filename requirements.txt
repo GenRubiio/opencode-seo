@@ -1,0 +1,11 @@
+# OpenCode SEO - Python Dependencies
+# Bounded version pinning with security-conscious minimums
+# Last updated: February 2026
+
+beautifulsoup4>=4.12.0,<5.0.0     # HTML parsing for SEO analysis
+requests>=2.32.4,<3.0.0           # HTTP client (CVE-2024-47081, CVE-2024-35195 fixes)
+lxml>=6.0.2,<7.0.0                # Fast XML/HTML parser (CVE-2025-24928 fix)
+playwright>=1.56.0,<2.0.0         # Browser automation for screenshots (CVE-2025-59288 fix)
+Pillow>=12.1.0,<13.0.0            # Image analysis (CVE-2025-48379 fix)
+urllib3>=2.6.3,<3.0.0             # HTTP library (CVE-2026-21441, CVE-2025-66418 fixes)
+validators>=0.22.0,<1.0.0         # URL and data validation

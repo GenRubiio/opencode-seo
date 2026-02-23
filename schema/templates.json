@@ -1,0 +1,530 @@
+{
+  "templates": [
+    {
+      "type": "VideoObject",
+      "description": "Video content pages with thumbnails, duration, and playback URLs. Enables video rich results in Google Search.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "[Video Title]",
+        "description": "[Video Description]",
+        "thumbnailUrl": "[Thumbnail Image URL]",
+        "uploadDate": "[YYYY-MM-DD]",
+        "duration": "[ISO 8601 Duration, e.g. PT1H30M]",
+        "contentUrl": "[Direct Video File URL]",
+        "embedUrl": "[Embed Player URL]",
+        "publisher": {
+          "@type": "Organization",
+          "name": "[Publisher Name]",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "[Logo URL]"
+          }
+        }
+      }
+    },
+    {
+      "type": "BroadcastEvent",
+      "description": "Live streaming content for LIVE badge in Google Search results. Requires VideoObject and isLiveBroadcast flag.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "[Live Stream Title]",
+        "description": "[Live Stream Description]",
+        "thumbnailUrl": "[Thumbnail Image URL]",
+        "uploadDate": "[YYYY-MM-DD]",
+        "contentUrl": "[Stream URL]",
+        "embedUrl": "[Embed Player URL]",
+        "publication": {
+          "@type": "BroadcastEvent",
+          "isLiveBroadcast": true,
+          "startDate": "[YYYY-MM-DDTHH:MM:SSZ]",
+          "endDate": "[YYYY-MM-DDTHH:MM:SSZ]"
+        }
+      }
+    },
+    {
+      "type": "Clip",
+      "description": "Key moments or chapters within a video. Enables key moments rich results with timestamp links.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "[Video Title]",
+        "description": "[Video Description]",
+        "thumbnailUrl": "[Thumbnail Image URL]",
+        "uploadDate": "[YYYY-MM-DD]",
+        "contentUrl": "[Direct Video File URL]",
+        "hasPart": [
+          {
+            "@type": "Clip",
+            "name": "[Clip Title]",
+            "startOffset": 0,
+            "endOffset": 120,
+            "url": "[Video URL with timestamp, e.g. ?t=0]"
+          },
+          {
+            "@type": "Clip",
+            "name": "[Next Clip Title]",
+            "startOffset": 120,
+            "endOffset": 300,
+            "url": "[Video URL with timestamp, e.g. ?t=120]"
+          }
+        ]
+      }
+    },
+    {
+      "type": "SeekToAction",
+      "description": "Enable seek functionality in video rich results. Allows users to jump to specific timestamps from search.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "[Video Title]",
+        "description": "[Video Description]",
+        "thumbnailUrl": "[Thumbnail Image URL]",
+        "uploadDate": "[YYYY-MM-DD]",
+        "contentUrl": "[Direct Video File URL]",
+        "potentialAction": {
+          "@type": "SeekToAction",
+          "target": "[Video URL]?t={seek_to_second_number}",
+          "startOffset-input": "required name=seek_to_second_number"
+        }
+      }
+    },
+    {
+      "type": "SoftwareSourceCode",
+      "description": "Open source and code repository pages. Describes programming language, platform, and repository location.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "[Repository Name]",
+        "description": "[Repository Description]",
+        "codeRepository": "[Repository URL, e.g. https://github.com/org/repo]",
+        "programmingLanguage": "[Language, e.g. Python]",
+        "runtimePlatform": "[Platform, e.g. Node.js]",
+        "author": {
+          "@type": "Person",
+          "name": "[Author Name]"
+        },
+        "license": "[License URL, e.g. https://opensource.org/licenses/MIT]",
+        "dateCreated": "[YYYY-MM-DD]",
+        "dateModified": "[YYYY-MM-DD]"
+      }
+    },
+    {
+      "type": "ProductGroup",
+      "description": "E-commerce product variants grouped by attributes like size, color. Enables variant-aware rich results with variesBy and hasVariant properties.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "ProductGroup",
+        "name": "[Product Name]",
+        "description": "[Product group description]",
+        "productGroupID": "[product-group-id]",
+        "variesBy": ["https://schema.org/size", "https://schema.org/color"],
+        "hasVariant": [
+          {
+            "@type": "Product",
+            "name": "[Variant - Red, Large]",
+            "sku": "[SKU-001]",
+            "color": "[Red]",
+            "size": "[Large]",
+            "offers": {
+              "@type": "Offer",
+              "price": "[29.99]",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ProfilePage",
+      "description": "Author, creator, or team member profile pages. Enhances E-E-A-T signals with mainEntity Person markup and sameAs links.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "[Author Name]",
+          "url": "[Profile URL]",
+          "description": "[Author bio and expertise summary]",
+          "sameAs": [
+            "[Twitter/X URL]",
+            "[LinkedIn URL]"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Certification",
+      "description": "Product certifications (Energy Star, safety, organic, etc.). Replaced EnergyConsumptionDetails in April 2025.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "[Product Name]",
+        "hasCertification": {
+          "@type": "Certification",
+          "certificationIdentification": "[Certification Name, e.g. Energy Star]",
+          "issuedBy": {
+            "@type": "Organization",
+            "name": "[Issuing Organization, e.g. EPA]"
+          }
+        }
+      }
+    },
+    {
+      "type": "OfferShippingDetails",
+      "description": "Shipping and delivery information for e-commerce products. Includes shipping rate, handling time, and transit time.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "[Product Name]",
+        "offers": {
+          "@type": "Offer",
+          "price": "[Price]",
+          "priceCurrency": "USD",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "[0]",
+              "currency": "USD"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 1,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Article",
+      "description": "News articles, blog posts, and editorial content. Core schema for E-E-A-T signaling with author and publisher markup.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "[Article Headline - max 110 chars]",
+        "description": "[Article summary - 150-160 chars]",
+        "image": "[Featured image URL]",
+        "datePublished": "[YYYY-MM-DDTHH:MM:SSZ]",
+        "dateModified": "[YYYY-MM-DDTHH:MM:SSZ]",
+        "author": {
+          "@type": "Person",
+          "name": "[Author Name]",
+          "url": "[Author profile URL]"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "[Publisher Name]",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "[Logo URL]"
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "[Canonical URL]"
+        }
+      }
+    },
+    {
+      "type": "Product",
+      "description": "E-commerce product pages. Enables price, availability, and review rich results.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "[Product Name]",
+        "description": "[Product description]",
+        "image": "[Product image URL]",
+        "sku": "[SKU]",
+        "brand": {
+          "@type": "Brand",
+          "name": "[Brand Name]"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "[Product URL]",
+          "priceCurrency": "USD",
+          "price": "[Price]",
+          "priceValidUntil": "[YYYY-MM-DD]",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@type": "Organization",
+            "name": "[Seller Name]"
+          }
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "[4.5]",
+          "reviewCount": "[123]"
+        }
+      }
+    },
+    {
+      "type": "FAQPage",
+      "description": "FAQ pages for government and healthcare domains only (restricted August 2023). Not eligible for other sites.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "[Question text?]",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "[Answer text - plain HTML allowed]"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "[Second question?]",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "[Second answer]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "LocalBusiness",
+      "description": "Local business pages. Enables Knowledge Panel and local pack features. Use most specific subtype available.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "[Business Name]",
+        "description": "[Business description]",
+        "url": "[Business URL]",
+        "telephone": "[+1-555-000-0000]",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "[Street Address]",
+          "addressLocality": "[City]",
+          "addressRegion": "[State/Region]",
+          "postalCode": "[ZIP/Postal Code]",
+          "addressCountry": "[Country Code, e.g. US]"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "[Latitude]",
+          "longitude": "[Longitude]"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "17:00"
+          }
+        ],
+        "sameAs": [
+          "[Google Business Profile URL]",
+          "[Yelp URL]"
+        ]
+      }
+    },
+    {
+      "type": "BreadcrumbList",
+      "description": "Site navigation breadcrumbs. Enables breadcrumb rich results showing page hierarchy in search snippets.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "[Homepage URL]"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "[Category Name]",
+            "item": "[Category URL]"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "[Current Page Name]"
+          }
+        ]
+      }
+    },
+    {
+      "type": "WebSite",
+      "description": "Site-wide schema for sitelinks searchbox and site identity. Place on homepage only.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "[Site Name]",
+        "url": "[Homepage URL]",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "[Search URL]?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    },
+    {
+      "type": "Event",
+      "description": "Events with dates, locations, and ticketing. Enables event rich results with date, time, and location details.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "[Event Name]",
+        "description": "[Event description]",
+        "startDate": "[YYYY-MM-DDTHH:MM:SSZ]",
+        "endDate": "[YYYY-MM-DDTHH:MM:SSZ]",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "[Venue Name]",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "[Street Address]",
+            "addressLocality": "[City]",
+            "addressRegion": "[State]",
+            "postalCode": "[ZIP]",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "[Organizer Name]",
+          "url": "[Organizer URL]"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "[Ticket URL]",
+          "price": "[0]",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "validFrom": "[YYYY-MM-DD]"
+        }
+      }
+    },
+    {
+      "type": "Recipe",
+      "description": "Cooking recipes with ingredients, instructions, and nutritional info. Enables recipe rich results with cook time and ratings.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "Recipe",
+        "name": "[Recipe Name]",
+        "image": "[Recipe image URL]",
+        "description": "[Brief recipe description]",
+        "author": {
+          "@type": "Person",
+          "name": "[Author Name]"
+        },
+        "datePublished": "[YYYY-MM-DD]",
+        "prepTime": "PT[N]M",
+        "cookTime": "PT[N]M",
+        "totalTime": "PT[N]M",
+        "recipeYield": "[N] servings",
+        "recipeCategory": "[Breakfast/Lunch/Dinner/Dessert]",
+        "recipeCuisine": "[Cuisine type]",
+        "recipeIngredient": [
+          "[2 cups flour]",
+          "[1 cup sugar]"
+        ],
+        "recipeInstructions": [
+          {
+            "@type": "HowToStep",
+            "name": "[Step name]",
+            "text": "[Step description]"
+          }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "[4.5]",
+          "ratingCount": "[89]"
+        },
+        "nutrition": {
+          "@type": "NutritionInformation",
+          "calories": "[N] calories"
+        }
+      }
+    },
+    {
+      "type": "JobPosting",
+      "description": "Job listings with salary, location, and employment type. Enables job rich results in Google Jobs.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        "title": "[Job Title]",
+        "description": "[Full job description - HTML allowed]",
+        "datePosted": "[YYYY-MM-DD]",
+        "validThrough": "[YYYY-MM-DDTHH:MM:SS]",
+        "employmentType": "FULL_TIME",
+        "hiringOrganization": {
+          "@type": "Organization",
+          "name": "[Company Name]",
+          "sameAs": "[Company URL]",
+          "logo": "[Company Logo URL]"
+        },
+        "jobLocation": {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "[Street]",
+            "addressLocality": "[City]",
+            "addressRegion": "[State]",
+            "postalCode": "[ZIP]",
+            "addressCountry": "US"
+          }
+        },
+        "baseSalary": {
+          "@type": "MonetaryAmount",
+          "currency": "USD",
+          "value": {
+            "@type": "QuantitativeValue",
+            "minValue": "[60000]",
+            "maxValue": "[80000]",
+            "unitText": "YEAR"
+          }
+        }
+      }
+    },
+    {
+      "type": "Organization",
+      "description": "Organization identity schema for homepage or about page. Establishes Knowledge Panel eligibility and E-E-A-T signals.",
+      "template": {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "[Organization Name]",
+        "url": "[Homepage URL]",
+        "logo": "[Logo URL]",
+        "description": "[Organization description]",
+        "foundingDate": "[YYYY]",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "[+1-555-000-0000]",
+          "contactType": "customer service",
+          "availableLanguage": "English"
+        },
+        "sameAs": [
+          "[Twitter/X URL]",
+          "[LinkedIn URL]",
+          "[Facebook URL]",
+          "[Wikipedia URL]"
+        ]
+      }
+    }
+  ]
+}
