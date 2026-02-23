@@ -86,9 +86,9 @@ $keepTemp = ($env:OPENCODE_SEO_KEEP_TEMP -eq '1')
 
 try {
     Write-Host "Downloading OpenCode SEO..." -ForegroundColor Yellow
-    $clone = Invoke-External -Exe 'git' -Args @('clone','--depth','1',$RepoUrl,$TempDir) -Quiet
-    if ($clone.ExitCode -ne 0) {
-        throw "git clone failed. Output:`n$($clone.Output -join "`n")"
+    $gitOutput = git clone --depth 1 $RepoUrl $TempDir 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        throw "git clone failed. Output:`n$($gitOutput -join "`n")"
     }
 
     # Copy main skill files (seo/SKILL.md + references)
