@@ -12,7 +12,7 @@ Inspired by [claude-seo](https://github.com/AgriciDaniel/claude-seo) for Claude 
 - **Per-page deep audit** — complete single-page analysis with prioritized fix list
 - **Technical SEO** — crawlability, Core Web Vitals (LCP/CLS/INP), mobile-first, HTTPS, hreflang
 - **Content optimization** — E-E-A-T, topical authority, passage optimization for AI citation (134-167 word targets)
-- **Structured data** — 20+ schema templates, validation, deprecated type warnings (FAQ restricted, HowTo deprecated)
+- **Structured data** — 18 schema templates, validation, deprecated type warnings (FAQ restricted, HowTo deprecated)
 - **Image SEO** — alt text, format modernization (WebP/AVIF), lazy loading, responsive srcset
 - **Sitemap generation** — XML sitemaps, image sitemaps, news sitemaps, video sitemaps
 - **Local/geo SEO** — LocalBusiness schema, NAP consistency, multi-location, hreflang

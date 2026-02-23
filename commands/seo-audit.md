@@ -14,7 +14,7 @@ Follow the `seo-audit` skill instructions:
 
 1. Fetch the homepage using WebFetch
 2. Detect business type (SaaS, local, ecommerce, publisher, agency) from homepage signals
-3. Crawl the site structure by following internal links (up to 50 pages for quick audit)
+3. Crawl the site structure by following internal links (up to 500 pages; default to sampling ~50 for speed if the site is large)
 4. Delegate analysis to these subagents in parallel:
    - @seo-technical — technical SEO audit
    - @seo-content — E-E-A-T and content quality

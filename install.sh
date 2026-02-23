@@ -116,6 +116,7 @@ main() {
     echo ""
     echo "Python deps location: ${SKILL_DIR}/requirements.txt"
     echo "To uninstall: curl -fsSL ${REPO_URL}/raw/main/uninstall.sh | bash"
+    echo "  (Windows) irm ${REPO_URL}/raw/main/uninstall.ps1 | iex"
 }
 
 main "$@"

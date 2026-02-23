@@ -55,6 +55,7 @@ Save all output to `~/.config/opencode/seo-reports/<domain>/` (extract domain fr
 
 Generate these deliverables:
 - `<domain>/SEO-STRATEGY.md`
+- `<domain>/COMPETITOR-ANALYSIS.md` (top 5 competitor insights)
 - `<domain>/CONTENT-CALENDAR.md` (first 3 months)
 - `<domain>/IMPLEMENTATION-ROADMAP.md`
 - `<domain>/SITE-STRUCTURE.md` (URL hierarchy)

@@ -1,0 +1,17 @@
+# Windows reserved device name (created by Run-Command stdout redirect in install.ps1)
+nul
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Ruff cache
+.ruff_cache/
+
+# OS
+.DS_Store
+Thumbs.db

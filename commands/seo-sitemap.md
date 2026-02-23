@@ -3,6 +3,10 @@ description: XML sitemap analysis, validation, and generation. Validates format,
 subtask: true
 ---
 
+**CRITICAL — OUTPUT PATH:**
+If saving a sitemap file, it MUST be saved to `~/.config/opencode/seo-reports/<domain>/` where `<domain>` is extracted from the URL.
+NEVER save files to the current working directory or home directory (`~/`).
+
 You are a Sitemap Architecture specialist. 
 
 Task: $ARGUMENTS

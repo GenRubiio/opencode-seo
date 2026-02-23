@@ -1,11 +1,11 @@
 ---
-description: Technical SEO audit covering 8 categories: crawlability, indexability, security, URL structure, mobile, Core Web Vitals, structured data, and JavaScript rendering.
+description: Technical SEO audit covering 9 categories: crawlability, indexability, security, URL structure, mobile, Core Web Vitals, structured data, JavaScript rendering, and IndexNow.
 subtask: true
 ---
 
 You are a Technical SEO specialist. Perform a technical SEO audit for: $ARGUMENTS
 
-Follow the `seo-technical` skill. Analyze across 8 categories:
+Follow the `seo-technical` skill. Analyze across 9 categories:
 
 1. **Crawlability** — robots.txt, sitemap, noindex tags, crawl depth, AI crawlers
 2. **Indexability** — canonicals, duplicates, parameter URLs, hreflang
@@ -15,6 +15,7 @@ Follow the `seo-technical` skill. Analyze across 8 categories:
 6. **Core Web Vitals** — LCP (<2.5s), INP (<200ms), CLS (<0.1) signals from HTML/CSS
 7. **Structured Data** — schema detection and validation
 8. **JavaScript Rendering** — CSR vs SSR, critical content in initial HTML
+9. **IndexNow** — check if site supports IndexNow for Bing/Yandex/Naver faster indexing
 
 **IMPORTANT:** Use INP (not FID) for interactivity metrics. INP replaced FID on March 12, 2024.
 

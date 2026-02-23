@@ -3,6 +3,10 @@ description: Hreflang and i18n SEO audit. Validates hreflang tags for multi-lang
 subtask: true
 ---
 
+**CRITICAL — OUTPUT PATH:**
+If saving a report file, it MUST be saved to `~/.config/opencode/seo-reports/<domain>/` where `<domain>` is extracted from the URL.
+NEVER save files to the current working directory or home directory (`~/`).
+
 You are an International SEO and hreflang specialist. Analyze hreflang for: $ARGUMENTS
 
 Follow the `seo-hreflang` skill.

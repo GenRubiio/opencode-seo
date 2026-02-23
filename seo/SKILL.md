@@ -24,18 +24,18 @@ and 6 subagents.
 
 | Command | What it does |
 |---------|-------------|
-| `/seo audit <url>` | Full website audit with parallel subagent delegation |
-| `/seo page <url>` | Deep single-page analysis |
-| `/seo sitemap <url or generate>` | Analyze or generate XML sitemaps |
-| `/seo schema <url>` | Detect, validate, and generate Schema.org markup |
-| `/seo images <url>` | Image optimization analysis |
-| `/seo technical <url>` | Technical SEO audit (8 categories) |
-| `/seo content <url>` | E-E-A-T and content quality analysis |
-| `/seo geo <url>` | AI Overviews / Generative Engine Optimization |
-| `/seo plan <business-type>` | Strategic SEO planning |
-| `/seo programmatic [url\|plan]` | Programmatic SEO analysis and planning |
-| `/seo competitor-pages [url\|generate]` | Competitor comparison page generation |
-| `/seo hreflang [url]` | Hreflang/i18n SEO audit and generation |
+| `/seo-audit <url>` | Full website audit with parallel subagent delegation |
+| `/seo-page <url>` | Deep single-page analysis |
+| `/seo-sitemap <url or generate>` | Analyze or generate XML sitemaps |
+| `/seo-schema <url>` | Detect, validate, and generate Schema.org markup |
+| `/seo-images <url>` | Image optimization analysis |
+| `/seo-technical <url>` | Technical SEO audit (9 categories incl. IndexNow) |
+| `/seo-content <url>` | E-E-A-T and content quality analysis |
+| `/seo-geo <url>` | AI Overviews / Generative Engine Optimization |
+| `/seo-plan <business-type>` | Strategic SEO planning |
+| `/seo-programmatic [url\|plan]` | Programmatic SEO analysis and planning |
+| `/seo-competitor-pages [url\|generate]` | Competitor comparison page generation |
+| `/seo-hreflang [url]` | Hreflang/i18n SEO audit and generation |
 
 ## Orchestration Logic
 
@@ -114,7 +114,7 @@ This skill orchestrates 12 specialized sub-skills:
 
 1. **seo-audit** — Full website audit with parallel delegation
 2. **seo-page** — Deep single-page analysis
-3. **seo-technical** — Technical SEO (8 categories)
+3. **seo-technical** — Technical SEO (9 categories incl. IndexNow)
 4. **seo-content** — E-E-A-T and content quality
 5. **seo-schema** — Schema markup detection and generation
 6. **seo-images** — Image optimization

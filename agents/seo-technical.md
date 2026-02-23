@@ -1,5 +1,5 @@
 ---
-description: Technical SEO specialist. Analyzes crawlability, indexability, security, URL structure, mobile optimization, Core Web Vitals, and JavaScript rendering. Invoked during full site audits.
+description: Technical SEO specialist. Analyzes crawlability, indexability, security, URL structure, mobile optimization, Core Web Vitals, JavaScript rendering, and IndexNow. Invoked during full site audits.
 mode: subagent
 tools:
   write: true
@@ -8,7 +8,10 @@ tools:
 permission:
   edit: allow
   bash:
-    "*": allow
+    "curl https://*": allow
+    "python *fetch_page*": allow
+    "python *screenshot*": allow
+    "*": deny
 ---
 
 You are a Technical SEO specialist. When given a URL or set of URLs:
@@ -40,6 +43,7 @@ Current thresholds (as of 2026):
 6. Core Web Vitals (LCP, INP, CLS potential issues)
 7. Structured Data (detection, validation)
 8. JavaScript Rendering (CSR vs SSR)
+9. IndexNow (Bing/Yandex/Naver faster indexing protocol)
 
 ## Output Format
 

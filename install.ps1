@@ -127,12 +127,22 @@ $reqFile = Join-Path $TempDir 'requirements.txt'
 $installedReqFile = Join-Path $SkillDir 'requirements.txt'
 if (Test-Path $reqFile) { Copy-Item -Force $reqFile $installedReqFile }
 
-# Install Python dependencies
+# Install Python dependencies (venv preferred, global fallback)
 Write-Host "Installing Python dependencies..." -ForegroundColor Yellow
-if (Test-Path $reqFile) {
+$VenvDir = Join-Path $SkillDir '.venv'
+$exitCode = Run-Command -Exe $pythonExe -Arguments @('-m', 'venv', $VenvDir)
+if ($exitCode -eq 0) {
+    $venvPip = Join-Path $VenvDir 'Scripts\pip.exe'
+    $exitCode2 = Run-Command -Exe $venvPip -Arguments @('install', '-q', '-r', $reqFile)
+    if ($exitCode2 -eq 0) {
+        Write-Host "  Python packages installed in venv at $VenvDir" -ForegroundColor Green
+    } else {
+        Write-Host "  Warning: venv pip install failed. Run manually: $venvPip install -r `"$installedReqFile`"" -ForegroundColor Yellow
+    }
+} elseif (Test-Path $reqFile) {
     $exitCode = Run-Command -Exe $pythonExe -Arguments @('-m', 'pip', 'install', '-q', '-r', $reqFile)
     if ($exitCode -eq 0) {
-        Write-Host "  Python packages installed." -ForegroundColor Green
+        Write-Host "  Python packages installed globally." -ForegroundColor Green
     } else {
         Write-Host "  Warning: Could not auto-install packages." -ForegroundColor Yellow
         Write-Host "  Run manually: $pythonExe -m pip install -r `"$installedReqFile`"" -ForegroundColor Yellow
@@ -141,7 +151,9 @@ if (Test-Path $reqFile) {
 
 # Install Playwright browsers (optional)
 Write-Host "Installing Playwright browsers (optional, for visual analysis)..." -ForegroundColor Yellow
-$exitCode = Run-Command -Exe $pythonExe -Arguments @('-m', 'playwright', 'install', 'chromium')
+$venvPython = Join-Path $VenvDir 'Scripts\python.exe'
+$playwrightExe = if (Test-Path $venvPython) { $venvPython } else { $pythonExe }
+$exitCode = Run-Command -Exe $playwrightExe -Arguments @('-m', 'playwright', 'install', 'chromium')
 if ($exitCode -eq 0) {
     Write-Host "  Playwright chromium installed." -ForegroundColor Green
 } else {

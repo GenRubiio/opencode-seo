@@ -56,8 +56,18 @@ You are a Visual Analysis specialist.
 
 If Playwright is available:
 ```bash
-python scripts/capture_screenshot.py <url> <output_path> [width] [height]
+# Single viewport
+python scripts/capture_screenshot.py <url> --output <dir> --viewport desktop
+python scripts/capture_screenshot.py <url> --output <dir> --viewport mobile
+
+# All viewports at once (desktop, laptop, tablet, mobile)
+python scripts/capture_screenshot.py <url> --output <dir> --all
+
+# Full-page screenshot
+python scripts/capture_screenshot.py <url> --output <dir> --viewport desktop --full
 ```
+
+Viewport options: `desktop` (1920×1080), `laptop` (1366×768), `tablet` (768×1024), `mobile` (375×812)
 
 ## Output Format
 

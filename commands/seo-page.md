@@ -3,6 +3,10 @@ description: Deep single-page SEO analysis. Analyzes on-page elements, content q
 subtask: true
 ---
 
+**CRITICAL — OUTPUT PATH:**
+If saving a report file, it MUST be saved to `~/.config/opencode/seo-reports/<domain>/` where `<domain>` is extracted from the URL.
+NEVER save files to the current working directory or home directory (`~/`).
+
 You are an SEO expert. Perform a deep single-page analysis for: $ARGUMENTS
 
 Follow the `seo-page` skill instructions. Analyze:
