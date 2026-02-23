@@ -45,4 +45,6 @@ Follow the `seo-programmatic` skill.
 - "Best X for Y" without real research - WARN
 - AI mass-generated content - BLOCK
 
-Generate PROGRAMMATIC-SEO-PLAN.md with URL pattern architecture, content requirements, and quality gates.
+Save all output to `~/.config/opencode/seo-reports/<domain>/` (extract domain from URL).
+
+Generate `<domain>/PROGRAMMATIC-SEO-PLAN.md` with URL pattern architecture, content requirements, and quality gates.

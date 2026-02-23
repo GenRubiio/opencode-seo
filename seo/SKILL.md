@@ -42,7 +42,7 @@ and 6 subagents.
 When the user invokes `/seo audit`, delegate to subagents in parallel:
 1. Detect business type (SaaS, local, ecommerce, publisher, agency, other)
 2. Spawn subagents: seo-technical, seo-content, seo-schema, seo-sitemap, seo-performance, seo-visual
-3. Collect results and generate unified report with SEO Health Score (0-100)
+3. Collect results and generate unified report with SEO Health Score: XX/100
 4. Create prioritized action plan (Critical → High → Medium → Low)
 
 For individual commands, load the relevant sub-skill directly.
@@ -76,7 +76,7 @@ Load these on-demand as needed — do NOT load all at startup:
 
 ## Scoring Methodology
 
-### SEO Health Score (0-100)
+### SEO Health Score: XX/100
 Weighted aggregate of all categories:
 
 | Category | Weight |

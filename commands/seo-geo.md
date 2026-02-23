@@ -45,7 +45,9 @@ Analyze across 5 dimensions:
 - ChatGPT: Wikipedia (47.9%), Reddit (11.3%) citations
 - Perplexity: Reddit (46.7%), Wikipedia citations
 
-Generate GEO-ANALYSIS.md with:
+Save all output to `~/.config/opencode/seo-reports/<domain>/` (extract domain from URL).
+
+Generate `<domain>/GEO-ANALYSIS.md` with:
 - GEO Readiness Score: XX/100
 - Platform breakdown scores
 - AI crawler access status

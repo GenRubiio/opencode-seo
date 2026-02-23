@@ -64,7 +64,7 @@ AI content is acceptable IF it demonstrates genuine E-E-A-T. Flag these markers 
 ## Output Format
 
 Provide:
-- Content quality score (0-100)
-- E-E-A-T breakdown with scores per factor
-- AI citation readiness score
+- Content Quality Score: XX/100
+- E-E-A-T breakdown with score XX/100 per factor
+- AI Citation Readiness Score: XX/100
 - Specific improvement recommendations

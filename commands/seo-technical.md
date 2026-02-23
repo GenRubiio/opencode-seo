@@ -18,6 +18,6 @@ Follow the `seo-technical` skill. Analyze across 8 categories:
 
 **IMPORTANT:** Use INP (not FID) for interactivity metrics. INP replaced FID on March 12, 2024.
 
-Output a Technical Score (0-100) with category breakdown and prioritized issues.
+Output a Technical Score: XX/100 with category breakdown and prioritized issues.
 
 Site to audit: $ARGUMENTS

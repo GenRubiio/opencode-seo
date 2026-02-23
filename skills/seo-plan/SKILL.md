@@ -105,12 +105,15 @@ Use these templates based on detected business type:
 
 ## Output
 
+### Output Directory
+All deliverables are saved to `~/.config/opencode/seo-reports/<domain>/` where `<domain>` is extracted from the URL (or a slugified business name if no URL is provided).
+
 ### Deliverables
-- `SEO-STRATEGY.md` — Complete strategic plan
-- `COMPETITOR-ANALYSIS.md` — Competitive insights
-- `CONTENT-CALENDAR.md` — Content roadmap
-- `IMPLEMENTATION-ROADMAP.md` — Phased action plan
-- `SITE-STRUCTURE.md` — URL hierarchy and architecture
+- `<domain>/SEO-STRATEGY.md` — Complete strategic plan
+- `<domain>/COMPETITOR-ANALYSIS.md` — Competitive insights
+- `<domain>/CONTENT-CALENDAR.md` — Content roadmap
+- `<domain>/IMPLEMENTATION-ROADMAP.md` — Phased action plan
+- `<domain>/SITE-STRUCTURE.md` — URL hierarchy and architecture
 
 ### KPI Targets
 | Metric | Baseline | 3 Month | 6 Month | 12 Month |

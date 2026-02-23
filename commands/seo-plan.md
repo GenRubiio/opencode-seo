@@ -46,8 +46,10 @@ Follow the `seo-plan` skill.
 | Organic Traffic | TBD | TBD | TBD | TBD |
 | Keyword Rankings | TBD | TBD | TBD | TBD |
 
+Save all output to `~/.config/opencode/seo-reports/<domain>/` (extract domain from URL, or slugify the business name if no URL provided).
+
 Generate these deliverables:
-- SEO-STRATEGY.md
-- CONTENT-CALENDAR.md (first 3 months)
-- IMPLEMENTATION-ROADMAP.md
-- SITE-STRUCTURE.md (URL hierarchy)
+- `<domain>/SEO-STRATEGY.md`
+- `<domain>/CONTENT-CALENDAR.md` (first 3 months)
+- `<domain>/IMPLEMENTATION-ROADMAP.md`
+- `<domain>/SITE-STRUCTURE.md` (URL hierarchy)

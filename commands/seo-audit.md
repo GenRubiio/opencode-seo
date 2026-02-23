@@ -17,9 +17,10 @@ Follow the `seo-audit` skill instructions:
    - @seo-sitemap — sitemap structure and coverage
    - @seo-performance — Core Web Vitals assessment
    - @seo-visual — visual and mobile analysis
-5. Aggregate all results into an SEO Health Score (0-100)
-6. Generate FULL-AUDIT-REPORT.md with findings
-7. Generate ACTION-PLAN.md with prioritized recommendations (Critical → High → Medium → Low)
+5. Aggregate all results into an SEO Health Score: XX/100
+6. Save all output to `~/.config/opencode/seo-reports/<domain>/` (extract domain from URL)
+7. Generate `<domain>/FULL-AUDIT-REPORT.md` with findings
+8. Generate `<domain>/ACTION-PLAN.md` with prioritized recommendations (Critical → High → Medium → Low)
 
 ## Scoring Weights
 | Category | Weight |

@@ -135,7 +135,9 @@ Check `robots.txt` for these AI crawlers:
 
 ## Output
 
-Generate `GEO-ANALYSIS.md` with:
+All reports are saved to `~/.config/opencode/seo-reports/<domain>/` where `<domain>` is extracted from the URL.
+
+Generate `<domain>/GEO-ANALYSIS.md` with:
 
 1. **GEO Readiness Score: XX/100**
 2. **Platform breakdown** (Google AIO, ChatGPT, Perplexity scores)

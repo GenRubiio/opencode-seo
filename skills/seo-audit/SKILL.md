@@ -21,7 +21,7 @@ description: >
    - `seo-sitemap` — structure analysis, quality gates, missing pages
    - `seo-performance` — LCP, INP, CLS measurements
    - `seo-visual` — screenshots, mobile testing, above-fold analysis
-5. **Score** — aggregate into SEO Health Score (0-100)
+ 5. **Score** — aggregate into SEO Health Score: XX/100
 6. **Report** — generate prioritized action plan
 
 ## Crawl Configuration
@@ -35,11 +35,19 @@ Concurrent requests: 5
 Delay between requests: 1 second
 ```
 
-## Output Files
+## Output Directory
 
-- `FULL-AUDIT-REPORT.md` — Comprehensive findings
-- `ACTION-PLAN.md` — Prioritized recommendations (Critical → High → Medium → Low)
-- `screenshots/` — Desktop + mobile captures (if Playwright available)
+All reports are saved to:
+```
+~/.config/opencode/seo-reports/<domain>/
+```
+
+Where `<domain>` is derived from the URL (e.g. `example.com` from `https://example.com/page`).
+
+Files generated:
+- `<domain>/FULL-AUDIT-REPORT.md` — Comprehensive findings
+- `<domain>/ACTION-PLAN.md` — Prioritized recommendations (Critical → High → Medium → Low)
+- `<domain>/screenshots/` — Desktop + mobile captures (if Playwright available)
 
 ## Scoring Weights
 
@@ -56,7 +64,7 @@ Delay between requests: 1 second
 ## Report Structure
 
 ### Executive Summary
-- Overall SEO Health Score (0-100)
+- Overall SEO Health Score: XX/100
 - Business type detected
 - Top 5 critical issues
 - Top 5 quick wins

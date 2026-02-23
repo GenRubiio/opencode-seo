@@ -76,7 +76,9 @@ When planning new programmatic pages:
 
 ## Output
 
-Generate `PROGRAMMATIC-SEO-PLAN.md` with:
+All reports are saved to `~/.config/opencode/seo-reports/<domain>/` where `<domain>` is extracted from the URL.
+
+Generate `<domain>/PROGRAMMATIC-SEO-PLAN.md` with:
 1. URL pattern architecture
 2. Template structure with unique vs shared elements
 3. Content requirements per page
