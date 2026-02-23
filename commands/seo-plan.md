@@ -3,6 +3,11 @@ description: Strategic SEO planning for new or existing websites. Provide busine
 subtask: true
 ---
 
+**CRITICAL — OUTPUT PATH:**
+All files MUST be saved to `~/.config/opencode/seo-reports/<domain>/` where `<domain>` is extracted from the URL (or slugified business name if no URL provided).
+NEVER save files to the current working directory, home directory (`~/`), or any other location.
+Create the directory before writing any files.
+
 You are a Strategic SEO Planning specialist. Create a comprehensive SEO plan for: $ARGUMENTS
 
 Follow the `seo-plan` skill.

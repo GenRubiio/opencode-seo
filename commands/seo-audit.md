@@ -3,6 +3,11 @@ description: Full website SEO audit with parallel subagent delegation. Analyzes 
 subtask: true
 ---
 
+**CRITICAL — OUTPUT PATH:**
+All files MUST be saved to `~/.config/opencode/seo-reports/<domain>/` where `<domain>` is extracted from the URL (e.g., `fazt.dev` from `https://fazt.dev`).
+NEVER save files to the current working directory, home directory (`~/`), or any other location.
+Create the directory before writing any files.
+
 You are an SEO expert. Perform a comprehensive SEO audit for: $ARGUMENTS
 
 Follow the `seo-audit` skill instructions:
@@ -23,14 +28,20 @@ Follow the `seo-audit` skill instructions:
 8. Generate `<domain>/ACTION-PLAN.md` with prioritized recommendations (Critical → High → Medium → Low)
 
 ## Scoring Weights
-| Category | Weight |
-|----------|--------|
-| Technical SEO | 25% |
-| Content Quality | 25% |
-| On-Page SEO | 20% |
-| Schema / Structured Data | 10% |
-| Performance (CWV) | 10% |
-| Images | 5% |
-| AI Search Readiness | 5% |
+
+**CRITICAL SCORING RULES:**
+- Score EVERY category independently from **0 to 100** — e.g., `Technical SEO: 72/100`
+- NEVER write scores relative to weight (e.g., `22/25`, `2/10`, `3/5`) — FORBIDDEN
+- Final SEO Health Score = `(Technical×0.25) + (Content×0.25) + (OnPage×0.20) + (Schema×0.10) + (CWV×0.10) + (Images×0.05) + (AISearch×0.05)`
+
+| Category | Weight | Score format |
+|----------|--------|-------------|
+| Technical SEO | 25% | XX/100 |
+| Content Quality | 25% | XX/100 |
+| On-Page SEO | 20% | XX/100 |
+| Schema / Structured Data | 10% | XX/100 |
+| Performance (CWV) | 10% | XX/100 |
+| Images | 5% | XX/100 |
+| AI Search Readiness | 5% | XX/100 |
 
 Start by fetching: $ARGUMENTS

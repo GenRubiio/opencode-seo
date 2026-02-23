@@ -39,6 +39,11 @@ and 6 subagents.
 
 ## Orchestration Logic
 
+**CRITICAL — OUTPUT PATH:**
+ALL report files MUST be saved to `~/.config/opencode/seo-reports/<domain>/` where `<domain>` is extracted from the audited URL (e.g., `fazt.dev` from `https://fazt.dev`).
+NEVER save files to the current working directory, home directory (`~/`), or any other location.
+Create the directory before writing any files.
+
 When the user invokes `/seo audit`, delegate to subagents in parallel:
 1. Detect business type (SaaS, local, ecommerce, publisher, agency, other)
 2. Spawn subagents: seo-technical, seo-content, seo-schema, seo-sitemap, seo-performance, seo-visual
@@ -77,17 +82,25 @@ Load these on-demand as needed — do NOT load all at startup:
 ## Scoring Methodology
 
 ### SEO Health Score: XX/100
-Weighted aggregate of all categories:
 
-| Category | Weight |
-|----------|--------|
-| Technical SEO | 25% |
-| Content Quality | 25% |
-| On-Page SEO | 20% |
-| Schema / Structured Data | 10% |
-| Performance (CWV) | 10% |
-| Images | 5% |
-| AI Search Readiness | 5% |
+**CRITICAL SCORING RULES — MUST FOLLOW:**
+- Score EVERY category independently from **0 to 100**
+- NEVER write scores relative to weight (e.g., `22/25`, `2/10`, `3/5`) — these are FORBIDDEN
+- ALL scores must be formatted as `XX/100` (e.g., `Technical SEO: 72/100`)
+- Final SEO Health Score = weighted average of all category scores (each already out of 100):
+  - `Final = (Technical×0.25) + (Content×0.25) + (OnPage×0.20) + (Schema×0.10) + (CWV×0.10) + (Images×0.05) + (AISearch×0.05)`
+
+Weighted categories:
+
+| Category | Weight | Score format |
+|----------|--------|-------------|
+| Technical SEO | 25% | XX/100 |
+| Content Quality | 25% | XX/100 |
+| On-Page SEO | 20% | XX/100 |
+| Schema / Structured Data | 10% | XX/100 |
+| Performance (CWV) | 10% | XX/100 |
+| Images | 5% | XX/100 |
+| AI Search Readiness | 5% | XX/100 |
 
 ### Priority Levels
 - **Critical**: Blocks indexing or causes penalties (immediate fix required)

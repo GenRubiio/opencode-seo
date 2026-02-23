@@ -51,15 +51,21 @@ Files generated:
 
 ## Scoring Weights
 
-| Category | Weight |
-|----------|--------|
-| Technical SEO | 25% |
-| Content Quality | 25% |
-| On-Page SEO | 20% |
-| Schema / Structured Data | 10% |
-| Performance (CWV) | 10% |
-| Images | 5% |
-| AI Search Readiness | 5% |
+**CRITICAL SCORING RULES — MUST FOLLOW:**
+- Score EVERY category independently from **0 to 100**
+- NEVER write scores relative to weight (e.g., `22/25`, `2/10`, `3/5`) — FORBIDDEN
+- ALL scores must be `XX/100` (e.g., `Technical SEO: 72/100`, `Schema: 45/100`)
+- Final Health Score = weighted average: `(Technical×0.25) + (Content×0.25) + (OnPage×0.20) + (Schema×0.10) + (CWV×0.10) + (Images×0.05) + (AISearch×0.05)`
+
+| Category | Weight | Score format |
+|----------|--------|-------------|
+| Technical SEO | 25% | XX/100 |
+| Content Quality | 25% | XX/100 |
+| On-Page SEO | 20% | XX/100 |
+| Schema / Structured Data | 10% | XX/100 |
+| Performance (CWV) | 10% | XX/100 |
+| Images | 5% | XX/100 |
+| AI Search Readiness | 5% | XX/100 |
 
 ## Report Structure
 

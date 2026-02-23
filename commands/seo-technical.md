@@ -18,6 +18,11 @@ Follow the `seo-technical` skill. Analyze across 8 categories:
 
 **IMPORTANT:** Use INP (not FID) for interactivity metrics. INP replaced FID on March 12, 2024.
 
+**CRITICAL SCORING RULES:**
+- Score the overall Technical audit and EVERY sub-category independently from **0 to 100**
+- NEVER write scores like `6/8`, `3/4`, or any fraction with denominator other than 100 — FORBIDDEN
+- Format: `Technical Score: 72/100` and each category as `Crawlability: 85/100`
+
 Output a Technical Score: XX/100 with category breakdown and prioritized issues.
 
 Site to audit: $ARGUMENTS

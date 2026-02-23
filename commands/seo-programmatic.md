@@ -3,6 +3,11 @@ description: Programmatic SEO analysis and planning. Analyzes existing programma
 subtask: true
 ---
 
+**CRITICAL — OUTPUT PATH:**
+All files MUST be saved to `~/.config/opencode/seo-reports/<domain>/` where `<domain>` is extracted from the URL.
+NEVER save files to the current working directory, home directory (`~/`), or any other location.
+Create the directory before writing any files.
+
 You are a Programmatic SEO specialist. Analyze/plan programmatic SEO for: $ARGUMENTS
 
 Follow the `seo-programmatic` skill.

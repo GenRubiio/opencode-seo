@@ -103,6 +103,11 @@ As of 2025-2026, AI companies actively crawl the web to train models and power A
 
 ## Output
 
+**CRITICAL SCORING RULES — MUST FOLLOW:**
+- Score the overall Technical audit and EVERY sub-category independently from **0 to 100**
+- NEVER write scores like `6/8` or `3/4` — FORBIDDEN
+- ALL scores must use the format `XX/100` (e.g., `Crawlability: 85/100`)
+
 ### Technical Score: XX/100
 
 ### Category Breakdown
